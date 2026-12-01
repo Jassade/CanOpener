@@ -394,6 +394,7 @@ local midnightIDs = {
     274071,  -- Warbound Pack of Veteran Dawncrests
     274372,  -- Big ol' Bag of Polished Pet Charms
     274421,  -- Crate of Community Coupons
+    274427,  -- Sha Loot Box
     274465,  -- Aggitated Crate of Zandalari Fury
     274578,  -- Offering of Unalloyed Abundance
     274707,  -- Crystallized Venomblight Manaflux
@@ -435,6 +436,7 @@ local midnightIDs = {
     277127,  -- Cache of Void-Touched Armaments: Rings
     277137,  -- Wriggling Venom-Soaked Satchel
     277157,  -- Barnacle-Encrusted Chest
+    277283,  -- Aqir Research Satchel
     277937,  -- Balanced Offering
     277938,  -- Virulent Offering
     277939,  -- Volatile Offering
@@ -541,6 +543,37 @@ local midnightIDs = {
     281428,  -- Cache of Void-Touched Armaments: Rings
     281429,  -- Cache of Void-Touched Armaments
     282183,  -- Fabled Coiled Isle Veteran's Cache
+    286019,  -- Nebulous Voidcache: Kith'ix
+    286667,  -- Gently Shaken Gift
+    286668,  -- Winter Veil Gift
+    287099,  -- Tiny, Fragile Gift
+    288442,  -- Satchel of Unread Stories
+    288959,  -- Nebulous Voidcache
+    288960,  -- Nebulous Voidcache
+    288961,  -- Nebulous Voidcache
+    288962,  -- Venomstone Cache
+    288963,  -- Venomstone Cache
+    288964,  -- Venomstone Cache
+    288965,  -- Venomstone Cache
+    288966,  -- Voidlight Marl Prism
+    288968,  -- Voidlight Marl Crystal
+    288969,  -- Voidlight Marl Crystal
+    288973,  -- Packed Alchemy Crate
+    288974,  -- Outfitter's Crate
+    288975,  -- Myth Mistcrest Pouch
+    288976,  -- Myth Mistcrest Pouch
+    288977,  -- Hero Mistcrest Pouch
+    288978,  -- Hero Mistcrest Pouch
+    288979,  -- Champion Mistcrest Pouch
+    288980,  -- Cache of Heroic Treasures
+    288981,  -- Cache of Heroic Treasures
+    288982,  -- Cache of Mythic Treasures
+    288983,  -- Cache of Mythic Treasures
+    288984,  -- Cache of Champion Treasures
+    288985,  -- Cache of Heroic Treasures
+    288986,  -- Cache of Heroic Treasures
+    288987,  -- Cache of Heroic Treasures
+    289484,  -- Cache of Dark Iron Treasures
 }
 for _, id in ipairs(midnightIDs) do openables[id] = {} end
 

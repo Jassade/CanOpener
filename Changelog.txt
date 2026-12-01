@@ -16,3 +16,10 @@
          Bumped TOC for 12.0.
 1.0.75 - Removed MoP Remix event support (items, filters, settings, slash commands).
          The Remix event is no longer active and will not return in this form.
+1.2.1 - Added 30 openables from patch 12.1.7: Season 2 Nebulous Voidcaches, Venomstone
+        Caches, Mistcrest pouches, Voidlight Marl prisms/crystals, Vaults of Atal'Utek
+        treasure caches, Packed Alchemy Crate, Outfitter's Crate, Satchel of Unread
+        Stories, Cache of Dark Iron Treasures, and the 2026 Winter Veil gifts.
+        Also added 3 openables missed in earlier 12.x patches (Sha Loot Box,
+        Aqir Research Satchel, Nebulous Voidcache: Kith'ix).
+        Bumped TOC to interface 120107 for 12.1.7.
