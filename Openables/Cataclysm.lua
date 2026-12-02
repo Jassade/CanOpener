@@ -22,7 +22,6 @@ local cataIDs = {
     67248,  -- Satchel of Helpful Goods
     67250,  -- Satchel of Helpful Goods
     67414,  -- Bag of Shiny Things
-    67443,  -- Winter Veil Gift
     67495,  -- Strange Bloated Stomach
     67539,  -- Tiny Treasure Chest
     67597,  -- Sealed Crate
@@ -40,9 +39,7 @@ local cataIDs = {
     69999,  -- Moat Monster Feeding Kit
     70719,  -- Water-Filled Gills
     70931,  -- Scrooge's Payoff
-    70938,  -- Winter Veil Gift
     71631,  -- Zen'Vorka's Cache
-    73792,  -- Stolen Present
     77952,  -- Elementium Gem Cluster
     77956,  -- Spectral Mount Crate
     78897,  -- Pouch o' Tokens
@@ -65,3 +62,6 @@ for _, id in ipairs(cataIDs) do openables[id] = {} end
 
 openables[63349] = { lockbox = true }  -- Flame-Scarred Junkbox
 openables[68729] = { lockbox = true }  -- Elementium Lockbox
+openables[67443] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[70938] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[73792] = { noAutoOpen = true }  -- Stolen Present

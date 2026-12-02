@@ -24,11 +24,8 @@ local bfaIDs = {
     161084,  -- Recovered Stormsong Produce
     161878,  -- Tiny Coin Purse
     162637,  -- Anniversary Gift
-    162644,  -- Winter Veil Gift
-    162974,  -- Gently Shaken Gift
     163059,  -- Spoils of Jani
     163139,  -- Carefully Wrapped Hat Box
-    163141,  -- Spooky Hat Box
     163142,  -- Ironbound Hat Box
     163144,  -- Striped Hat Box
     163146,  -- Fancy Hat Box
@@ -179,8 +176,6 @@ local bfaIDs = {
     171988,  -- Adventurer's Footlocker
     172014,  -- Anniversary Gift
     172021,  -- Marks of Sanctification Purse
-    172224,  -- Winter Veil Gift
-    172225,  -- Gently Shaken Gift
     173372,  -- Cache of the Black Empire
     173393,  -- Black Empire Plate Chestpiece
     173394,  -- Black Empire Plate Boots
@@ -235,7 +230,6 @@ local bfaIDs = {
     174183,  -- Bag of Leather
     174184,  -- Bag of Cloth
     174194,  -- Bag of Enchanting
-    174195,  -- Bag of Gems
     174358,  -- Unopened Blackrock Supply Crate
     174483,  -- Rajani Supplies
     174484,  -- Uldum Accord Supplies
@@ -258,3 +252,9 @@ for _, id in ipairs(bfaIDs) do openables[id] = {} end
 
 openables[169475] = { lockbox = true }  -- Barnacled Lockbox
 openables[174636] = { lockbox = true }  -- Relinquished Azerite Chestpiece
+openables[162644] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[162974] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[163141] = { noAutoOpen = true }  -- Spooky Hat Box
+openables[172224] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[172225] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[174195] = { noAutoOpen = true }  -- Bag of Gems

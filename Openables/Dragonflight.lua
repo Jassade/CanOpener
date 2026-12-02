@@ -814,7 +814,6 @@ local dfIDs = {
     209833,  -- Crate of Dreambound Armor
     209834,  -- Crate of Dreambound Mail
     209835,  -- Crate of Dreambound Plate
-    209871,  -- Winter Veil Gift
     210062,  -- Ironbound Satchel of Helpful Goods
     210063,  -- Invader's Satchel of Helpful Goods
     210180,  -- Emerald Flightstone
@@ -847,7 +846,6 @@ local dfIDs = {
     210465,  -- Deathstalker Chassis
     210466,  -- Flamesworn Render
     210549,  -- Dream Racer's Purse
-    210657,  -- Gently Shaken Gift
     210726,  -- Ruby Flightstone
     210756,  -- Gleaming Satchel of Drake's Dreaming Crests
     210758,  -- Honorable Satchel of Fabrics
@@ -1002,3 +1000,5 @@ openables[201023] = { questId = 74114 }  -- Draconic Treatise on Skinning
 openables[194698] = { questId = 74115 }  -- Draconic Treatise on Tailoring
 openables[208396] = { threshold = 2 }  -- Splintered Spark of Dreams
 openables[211515] = { threshold = 2 }  -- Splintered Spark of Awakening
+openables[209871] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[210657] = { noAutoOpen = true }  -- Gently Shaken Gift

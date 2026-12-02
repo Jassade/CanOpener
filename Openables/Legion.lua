@@ -53,13 +53,10 @@ local legionIDs = {
     139049,  -- Large Legion Chest
     139137,  -- Hag's Belongings
     139284,  -- Anniversary Gift
-    139341,  -- Winter Veil Gift
-    139343,  -- Gently Shaken Gift
     139381,  -- Keystone Container
     139382,  -- Keystone Container
     139383,  -- Keystone Container
     139416,  -- Bloated Sewersucker
-    139467,  -- Satchel of Spoils
     139484,  -- Cache of Nightmarish Treasures
     139486,  -- Cache of Nightmarish Treasures
     139487,  -- Cache of Nightmarish Treasures
@@ -73,7 +70,6 @@ local legionIDs = {
     140154,  -- Cache of Nightborne Treasures
     140200,  -- Immaculate Nightshard Curio
     140220,  -- Scavenged Cloth
-    140221,  -- Found Sack of Gems
     140222,  -- Harvested Goods
     140224,  -- Butchered Meat
     140225,  -- Salvaged Armor
@@ -173,7 +169,6 @@ local legionIDs = {
     147905,  -- Chest of Champion Equipment
     147907,  -- Heart-Shaped Carton
     149503,  -- Stolen Gift
-    149504,  -- Smokywood Pastures Special Present
     149574,  -- Loot-Stuffed Pumpkin
     149752,  -- Keg-Shaped Treasure Box
     149753,  -- Knapsack of Chilled Goods
@@ -191,8 +186,6 @@ local legionIDs = {
     151235,  -- Filthy Brawler's Purse
     151238,  -- Dark Brawler's Purse
     151264,  -- Clunky Brawler's Purse
-    151345,  -- Gently Shaken Gift
-    151350,  -- Winter Veil Gift
     151464,  -- Dreamweaver Provisions
     151465,  -- Highmountain Tribute
     151466,  -- Valarjar Cache
@@ -270,3 +263,10 @@ local legionIDs = {
 for _, id in ipairs(legionIDs) do openables[id] = {} end
 
 openables[121331] = { lockbox = true }  -- Leystone Lockbox
+openables[139341] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[139343] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[139467] = { noAutoOpen = true }  -- Satchel of Spoils
+openables[140221] = { noAutoOpen = true }  -- Found Sack of Gems
+openables[149504] = { noAutoOpen = true }  -- Smokywood Pastures Special Present
+openables[151345] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[151350] = { noAutoOpen = true }  -- Winter Veil Gift

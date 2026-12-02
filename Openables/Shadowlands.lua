@@ -17,8 +17,6 @@ local slIDs = {
     178078,  -- Reborn Spirit Cache
     178128,  -- Pouch of Shinies
     178513,  -- Anniversary Gift
-    178528,  -- Winter Veil Gift
-    178529,  -- Gently Shaken Gift
     178965,  -- Small Gardener's Satchel
     178966,  -- Gardener's Satchel
     178967,  -- Large Gardener's Satchel
@@ -164,10 +162,8 @@ local slIDs = {
     187494,  -- Byron Test Relic Fragments Box
     187502,  -- Byron Test Relic Fragments Box (Immediate)
     187503,  -- Bundle of Archived Research
-    187520,  -- Gently Shaken Gift
     187543,  -- Death's Advance War Chest
     187551,  -- Small Korthian Supply Chest
-    187561,  -- Winter Veil Gift
     187569,  -- Brokers' Tailoring Mote of Potentiation
     187570,  -- Brokers' Skinning Mote of Potentiation
     187571,  -- Brokers' Mining Mote of Potentiation
@@ -209,8 +205,6 @@ local slIDs = {
     191302,  -- Bottled Night Sky
     191303,  -- Overflowing Chest of Riches
     191701,  -- Bag of Explored Souls
-    192093,  -- Gently Shaken Gift
-    192094,  -- Winter Veil Gift
     192437,  -- Cache of Fated Treasures
     192438,  -- Cache of Fated Treasures
     198449,  -- Pouch of Prodigious Wonders
@@ -224,3 +218,9 @@ openables[180533] = { lockbox = true }  -- Solenium Lockbox
 openables[186160] = { lockbox = true }  -- Locked Artifact Case
 openables[186161] = { lockbox = true }  -- Stygian Lockbox
 openables[188787] = { lockbox = true }  -- Locked Broker Luggage
+openables[178528] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[178529] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[187520] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[187561] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[192093] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[192094] = { noAutoOpen = true }  -- Winter Veil Gift

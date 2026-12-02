@@ -22,8 +22,6 @@ local twwIDs = {
     217011,  -- Amateur Actor's Chest
     217012,  -- Novice Actor's Chest
     217013,  -- Expert Actor's Chest
-    218309,  -- Gently Shaken Gift
-    218311,  -- Winter Veil Gift
     218738,  -- Bizarrely Shaped Stomach
     219192,  -- Comprehensibly Organized Ideas
     220148,  -- Pale Huskfish
@@ -431,7 +429,6 @@ local twwIDs = {
     235864,  -- Ethereal Tome of Blacksmithing Knowledge
     235865,  -- Ethereal Tome of Alchemy Knowledge
     235911,  -- Weathered Mysterious Satchel
-    236632,  -- Pouch of Voidbane Gems
     236756,  -- Socially Expected Tip Chest
     236757,  -- Generous Tip Chest
     236758,  -- Extravagant Tip Chest
@@ -490,8 +487,6 @@ local twwIDs = {
     244842,  -- Fabled Veteran's Cache
     244865,  -- Pinnacle Cache
     244883,  -- Seasoned Undermine Adventurer's Cache
-    244906,  -- Gently Shaken Gift
-    244908,  -- Winter Veil Gift
     245280,  -- Seasoned Khaz Algar Adventurer's Cache
     245553,  -- Heroic Cache of Infinite Treasure
     245589,  -- Hellcaller Chest
@@ -572,3 +567,8 @@ openables[234328] = { threshold = 7 }  -- Torrential Fragment
 openables[252364] = { threshold = 10 }  -- Gem of Gul'dan
 openables[253222] = { threshold = 10 }  -- Corrupted Thorn of the Dream
 openables[253223] = { threshold = 10 }  -- Fractal Felshard
+openables[218309] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[218311] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[236632] = { noAutoOpen = true }  -- Pouch of Voidbane Gems
+openables[244906] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[244908] = { noAutoOpen = true }  -- Winter Veil Gift

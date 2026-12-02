@@ -121,7 +121,6 @@ local mopIDs = {
     90818,  -- Misty Satchel of Exotic Mysteries
     90839,  -- Cache of Sha-Touched Gold
     90840,  -- Marauder's Gleaming Sack of Gold
-    90892,  -- Winter Veil Gift
     91086,  -- Darkmoon Pet Supplies
     92718,  -- Brawler's Purse
     92744,  -- Heavy Sack of Gold
@@ -142,7 +141,6 @@ local mopIDs = {
     93199,  -- Tome of the Crane
     93200,  -- Tome of the Serpent
     93360,  -- Serpent's Cache
-    93626,  -- Stolen Present
     93724,  -- Darkmoon Game Prize
     94158,  -- Big Bag of Zandalari Supplies
     94159,  -- Small Bag of Zandalari Supplies
@@ -206,7 +204,6 @@ local mopIDs = {
     104275,  -- Twisted Treasures of the Vale
     104292,  -- Partially-Digested Meal
     104296,  -- Ordon Ceremonial Robes
-    104319,  -- Winter Veil Gift
     105713,  -- Twisted Treasures of the Vale
     105714,  -- Coalesced Turmoil
     105751,  -- Kor'kron Shaman's Treasure
@@ -218,3 +215,6 @@ for _, id in ipairs(mopIDs) do openables[id] = {} end
 
 openables[88165] = { lockbox = true }  -- Vine-Cracked Junkbox
 openables[88567] = { lockbox = true }  -- Ghost Iron Lockbox
+openables[90892] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[93626] = { noAutoOpen = true }  -- Stolen Present
+openables[104319] = { noAutoOpen = true }  -- Winter Veil Gift

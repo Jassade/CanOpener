@@ -3,17 +3,11 @@ if not CanOpenerGlobal.IsRetail then return end -- Retail-only content; never re
 local openables = CanOpenerGlobal.openables
 
 local tbcIDs = {
-    21979,  -- Gift of Adoration: Darnassus
-    22156,  -- Pledge of Adoration: Orgrimmar
-    22158,  -- Pledge of Adoration: Thunder Bluff
     22159,  -- Pledge of Friendship: Darnassus
     22160,  -- Pledge of Friendship: Ironforge
     22161,  -- Pledge of Friendship: Orgrimmar
     22162,  -- Pledge of Friendship: Thunder Bluff
     22163,  -- Pledge of Friendship: Undercity
-    22164,  -- Gift of Adoration: Orgrimmar
-    22165,  -- Gift of Adoration: Thunder Bluff
-    22166,  -- Gift of Adoration: Undercity
     22167,  -- Gift of Friendship: Darnassus
     22168,  -- Gift of Friendship: Ironforge
     22169,  -- Gift of Friendship: Orgrimmar
@@ -25,14 +19,8 @@ local tbcIDs = {
     24336,  -- Fireproof Satchel
     24402,  -- Package of Identified Plants
     24476,  -- Jaggal Clam
-    25419,  -- Unmarked Bag of Gems
-    25422,  -- Bulging Sack of Gems
-    25423,  -- Bag of Premium Gems
-    25424,  -- Gem-Stuffed Envelope
     27446,  -- Mr. Pinchy's Gift
-    27481,  -- Heavy Supply Crate
     27511,  -- Inscribed Scrollcase
-    27513,  -- Curious Crate
     30260,  -- Voren'thal's Package
     30320,  -- Bundle of Nether Spikes
     30650,  -- Dertrok's Wand Case
@@ -59,7 +47,6 @@ local tbcIDs = {
     33926,  -- Sealed Scroll Case
     33928,  -- Hollowed Bone Decanter
     34077,  -- Crudely Wrapped Gift
-    34426,  -- Winter Veil Gift
     34583,  -- Aldor Supplies Package
     34584,  -- Scryer Supplies Package
     34585,  -- Scryer Supplies Package
@@ -68,7 +55,6 @@ local tbcIDs = {
     34593,  -- Scryer Supplies Package
     34594,  -- Scryer Supplies Package
     34595,  -- Aldor Supplies Package
-    34846,  -- Black Sack of Gems
     34863,  -- Bag of Fishing Treasures
     35232,  -- Shattered Sun Supplies
     35286,  -- Bloated Giant Sunfish
@@ -82,3 +68,17 @@ for _, id in ipairs(tbcIDs) do openables[id] = {} end
 
 openables[29569] = { lockbox = true }  -- Strong Junkbox
 openables[31952] = { lockbox = true }  -- Khorium Lockbox
+openables[21979] = { noAutoOpen = true }  -- Gift of Adoration: Darnassus
+openables[22156] = { noAutoOpen = true }  -- Pledge of Adoration: Orgrimmar
+openables[22158] = { noAutoOpen = true }  -- Pledge of Adoration: Thunder Bluff
+openables[22164] = { noAutoOpen = true }  -- Gift of Adoration: Orgrimmar
+openables[22165] = { noAutoOpen = true }  -- Gift of Adoration: Thunder Bluff
+openables[22166] = { noAutoOpen = true }  -- Gift of Adoration: Undercity
+openables[27481] = { noAutoOpen = true }  -- Heavy Supply Crate
+openables[27513] = { noAutoOpen = true }  -- Curious Crate
+openables[34846] = { noAutoOpen = true }  -- Black Sack of Gems
+openables[25419] = { noAutoOpen = true }  -- Unmarked Bag of Gems
+openables[25422] = { noAutoOpen = true }  -- Bulging Sack of Gems
+openables[25423] = { noAutoOpen = true }  -- Bag of Premium Gems
+openables[25424] = { noAutoOpen = true }  -- Gem-Stuffed Envelope
+openables[34426] = { noAutoOpen = true }  -- Winter Veil Gift

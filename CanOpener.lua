@@ -25,6 +25,13 @@ local function slashHandler(msg)
 		toggleSavedVar("showLockboxes", "Lockboxes");
 	elseif (command == "single") then
 		toggleSavedVar("showOnlyOneButton", "Single button");
+	elseif (command == "auto" and rest:lower() == "status") then
+		CanOpenerGlobal.AutoOpenStatus();
+	elseif (command == "auto") then
+		CanOpenerSavedVars.autoOpen = not CanOpenerSavedVars.autoOpen;
+		CanOpenerGlobal.CanOut(": Auto-open is now " ..
+			CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.autoOpen, "On", "Off"));
+		CanOpenerGlobal.ForceButtonRefresh();
 	elseif (command == "reset") then
 		CanOpenerGlobal.DebugLog("slashHandler - Start Reset");
 		CanOpenerGlobal.CanOut(": Resetting settings and position.");
@@ -66,6 +73,9 @@ local function slashHandler(msg)
 	else
         CanOpenerGlobal.DebugLog("slashHandler - Unknown command " .. (command or "<None>"));
         CanOpenerGlobal.CanOut("Commands for |cffffa500/CanOpener|r :");
+        local autoOpenState = CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.autoOpen, "On", "Off");
+        CanOpenerGlobal.CanOut("  |cffffa500 auto|r - Toggle automatically opening containers (" .. autoOpenState .. ")");
+        CanOpenerGlobal.CanOut("  |cffffa500 auto status|r - Show what auto-open is waiting on and why each item is skipped");
         if CanOpenerGlobal.IsRetail then
             local rousingState = CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.showRousing, "On", "Off");
             CanOpenerGlobal.CanOut("  |cffffa500 rousing|r - Toggle showing Elemental Rousings (" .. rousingState .. ")");

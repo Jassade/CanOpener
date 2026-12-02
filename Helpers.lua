@@ -135,6 +135,7 @@ local function initSavedVariables()
 		showLevelRestrictedItems = true,
 		showLockboxes = false,
 		showOnlyOneButton = false,
+		autoOpen = false,
 		position = { "CENTER", "CENTER", 0, 0 },
 		excludedItems = { },
 	};
@@ -146,6 +147,9 @@ local function UpdateSavedVars()
 	end
 	if CanOpenerSavedVars.showLockboxes == nil then
 		CanOpenerSavedVars.showLockboxes = false;
+	end
+	if CanOpenerSavedVars.autoOpen == nil then
+		CanOpenerSavedVars.autoOpen = false;
 	end
 	-- Apply defaults for any event-registered settings
 	for _, setting in ipairs(CanOpenerGlobal._eventSettings) do
@@ -244,6 +248,10 @@ CanOpenerGlobal.Events = {
 CanOpenerGlobal.ForceButtonRefresh = function()
 	shouldUpdateBags = true;
 	bag_update_delayed();
+	-- Settings, ignore-list and reset changes can make an item eligible for auto-open (AutoOpen.lua)
+	if CanOpenerGlobal.ScheduleAutoOpen then
+		CanOpenerGlobal.ScheduleAutoOpen();
+	end
 end
 ------------------------------------------------
 -- Enums

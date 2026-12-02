@@ -20,6 +20,9 @@ end
 function InitSettingsMenu()
     local category = Settings.RegisterVerticalLayoutCategory("CanOpener")
 
+    RegisterBooleanSetting(category, "autoOpen", "Auto-Open Containers",
+        "If Checked, containers from Can Opener's lists (clams, sacks, caches, unlocked lockboxes) are opened automatically when it is safe: out of combat, with no vendor, bank, mail, trade or auction window open, and with at least 4 free bag slots. Items on your ignore list are never opened. Items that need a click, like learnable pets or Rousing elements, keep their buttons.", false)
+
     -- Rousing elements are Dragonflight crafting reagents, so this option is retail-only
     if CanOpenerGlobal.IsRetail then
         RegisterBooleanSetting(category, "showRousing", "Show Rousing Items",

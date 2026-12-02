@@ -9,7 +9,6 @@ local classicIDs = {
     5738,  -- Covert Ops Pack
     6307,  -- Message in a Bottle
     6351,  -- Dented Crate
-    6352,  -- Waterlogged Crate
     6353,  -- Small Chest
     6356,  -- Battered Chest
     6357,  -- Sealed Crate
@@ -23,12 +22,10 @@ local classicIDs = {
     7209,  -- Tazan's Satchel
     7870,  -- Thaumaturgy Vessel Lockbox
     7973,  -- Big-Mouth Clam
-    8049,  -- Gnarlpine Necklace
     8366,  -- Bloated Trout
     8484,  -- Gadgetzan Water Co. Care Package
     8647,  -- Egg Crate
     9265,  -- Cuergo's Hidden Treasure
-    9276,  -- Pirate's Footlocker
     9363,  -- Sparklematic-Wrapped Box
     9539,  -- Box of Rations
     9540,  -- Box of Spells
@@ -49,14 +46,11 @@ local classicIDs = {
     11883,  -- A Dingy Fanny Pack
     11887,  -- Cenarion Circle Cache
     11912,  -- Package of Empty Ooze Containers
-    11937,  -- Fat Sack of Coins
-    11938,  -- Sack of Gems
     11955,  -- Bag of Empty Ooze Containers
     11966,  -- Small Sack of Coins
     12122,  -- Kum'isha's Junk
     12339,  -- Vaelan's Gift
     12849,  -- Demon Kissed Sack
-    13874,  -- Heavy Crate
     13881,  -- Bloated Redgill
     13891,  -- Bloated Salmon
     15102,  -- Un'Goro Tested Sample
@@ -66,14 +60,6 @@ local classicIDs = {
     15876,  -- Nathanos' Chest
     15902,  -- A Crazy Grab Bag
     16885,  -- Heavy Junkbox
-    17685,  -- Smokywood Pastures Sampler
-    17726,  -- Smokywood Pastures Special Gift
-    17727,  -- Smokywood Pastures Gift Pack
-    17962,  -- Blue Sack of Gems
-    17963,  -- Green Sack of Gems
-    17964,  -- Gray Sack of Gems
-    17965,  -- Yellow Sack of Gems
-    17969,  -- Red Sack of Gems
     18804,  -- Lord Grayson's Satchel
     19035,  -- Lard's Special Picnic Basket
     19150,  -- Sentinel Basic Care Package
@@ -94,34 +80,16 @@ local classicIDs = {
     20233,  -- Arathor Basic Care Package
     20236,  -- Arathor Standard Care Package
     20469,  -- Decoded True Believer Clippings
-    20601,  -- Sack of Spoils
-    20602,  -- Chest of Spoils
-    20603,  -- Bag of Spoils
-    20708,  -- Tightly Sealed Trunk
-    20766,  -- Slimy Bag
-    20767,  -- Scum Covered Bag
-    20768,  -- Oozing Bag
     20805,  -- Followup Logistics Assignment
     20808,  -- Combat Assignment
     20809,  -- Tactical Assignment
     21042,  -- Narain's Special Kit
-    21113,  -- Watertight Trunk
     21131,  -- Followup Combat Assignment
     21132,  -- Logistics Assignment
     21133,  -- Followup Tactical Assignment
-    21150,  -- Iron Bound Trunk
     21156,  -- Scarab Bag
     21164,  -- Bloated Rockscale Cod
-    21191,  -- Carefully Wrapped Present
-    21216,  -- Smokywood Pastures Extra-Special Gift
-    21228,  -- Mithril Bound Trunk
     21266,  -- Logistics Assignment
-    21270,  -- Gently Shaken Gift
-    21271,  -- Gently Shaken Gift
-    21310,  -- Gaily Wrapped Present
-    21315,  -- Smokywood Satchel
-    21327,  -- Ticking Present
-    21363,  -- Festive Gift
     21386,  -- Followup Logistics Assignment
     21509,  -- Ahn'Qiraj War Effort Supplies
     21510,  -- Ahn'Qiraj War Effort Supplies
@@ -134,15 +102,8 @@ local classicIDs = {
     21741,  -- Cluster Rocket Recipes
     21742,  -- Large Rocket Recipes
     21743,  -- Large Cluster Rocket Recipes
-    21746,  -- Lucky Red Envelope
     21812,  -- Box of Chocolates
-    21975,  -- Pledge of Adoration: Stormwind
-    21980,  -- Gift of Adoration: Ironforge
-    21981,  -- Gift of Adoration: Stormwind
     22137,  -- Ysida's Satchel
-    22154,  -- Pledge of Adoration: Ironforge
-    22155,  -- Pledge of Adoration: Darnassus
-    22157,  -- Pledge of Adoration: Undercity
     22171,  -- Gift of Friendship: Thunder Bluff
     22320,  -- Mux's Quality Goods
     22568,  -- Sealed Craftsman's Writ
@@ -171,3 +132,42 @@ openables[13918] = { lockbox = true }  -- Reinforced Locked Chest
 openables[16882] = { lockbox = true }  -- Battered Junkbox
 openables[16883] = { lockbox = true }  -- Worn Junkbox
 openables[16884] = { lockbox = true }  -- Sturdy Junkbox
+openables[6352] = { noAutoOpen = true }  -- Waterlogged Crate
+openables[8049] = { noAutoOpen = true }  -- Gnarlpine Necklace
+openables[9276] = { noAutoOpen = true }  -- Pirate's Footlocker
+openables[11937] = { noAutoOpen = true }  -- Fat Sack of Coins
+openables[13874] = { noAutoOpen = true }  -- Heavy Crate
+openables[17962] = { noAutoOpen = true }  -- Blue Sack of Gems
+openables[17963] = { noAutoOpen = true }  -- Green Sack of Gems
+openables[17964] = { noAutoOpen = true }  -- Gray Sack of Gems
+openables[17965] = { noAutoOpen = true }  -- Yellow Sack of Gems
+openables[17969] = { noAutoOpen = true }  -- Red Sack of Gems
+openables[20708] = { noAutoOpen = true }  -- Tightly Sealed Trunk
+openables[20767] = { noAutoOpen = true }  -- Scum Covered Bag
+openables[21113] = { noAutoOpen = true }  -- Watertight Trunk
+openables[21150] = { noAutoOpen = true }  -- Iron Bound Trunk
+openables[21228] = { noAutoOpen = true }  -- Mithril Bound Trunk
+openables[21975] = { noAutoOpen = true }  -- Pledge of Adoration: Stormwind
+openables[21980] = { noAutoOpen = true }  -- Gift of Adoration: Ironforge
+openables[21981] = { noAutoOpen = true }  -- Gift of Adoration: Stormwind
+openables[22154] = { noAutoOpen = true }  -- Pledge of Adoration: Ironforge
+openables[22155] = { noAutoOpen = true }  -- Pledge of Adoration: Darnassus
+openables[22157] = { noAutoOpen = true }  -- Pledge of Adoration: Undercity
+openables[11938] = { noAutoOpen = true }  -- Sack of Gems
+openables[17685] = { noAutoOpen = true }  -- Smokywood Pastures Sampler
+openables[17726] = { noAutoOpen = true }  -- Smokywood Pastures Special Gift
+openables[17727] = { noAutoOpen = true }  -- Smokywood Pastures Gift Pack
+openables[20601] = { noAutoOpen = true }  -- Sack of Spoils
+openables[20602] = { noAutoOpen = true }  -- Chest of Spoils
+openables[20603] = { noAutoOpen = true }  -- Bag of Spoils
+openables[20766] = { noAutoOpen = true }  -- Slimy Bag
+openables[20768] = { noAutoOpen = true }  -- Oozing Bag
+openables[21191] = { noAutoOpen = true }  -- Carefully Wrapped Present
+openables[21216] = { noAutoOpen = true }  -- Smokywood Pastures Extra-Special Gift
+openables[21270] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[21271] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[21310] = { noAutoOpen = true }  -- Gaily Wrapped Present
+openables[21315] = { noAutoOpen = true }  -- Smokywood Satchel
+openables[21327] = { noAutoOpen = true }  -- Ticking Present
+openables[21363] = { noAutoOpen = true }  -- Festive Gift
+openables[21746] = { noAutoOpen = true }  -- Lucky Red Envelope

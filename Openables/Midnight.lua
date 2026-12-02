@@ -544,8 +544,6 @@ local midnightIDs = {
     281429,  -- Cache of Void-Touched Armaments
     282183,  -- Fabled Coiled Isle Veteran's Cache
     286019,  -- Nebulous Voidcache: Kith'ix
-    286667,  -- Gently Shaken Gift
-    286668,  -- Winter Veil Gift
     287099,  -- Tiny, Fragile Gift
     288442,  -- Satchel of Unread Stories
     288959,  -- Nebulous Voidcache
@@ -609,3 +607,5 @@ openables[274513] = { questId = 96514 }  -- Demystifyin': Herbalism
 openables[274514] = { questId = 96515 }  -- Demystifyin': Inscription
 openables[274515] = { questId = 96511 }  -- Demystifyin': Blacksmithing
 openables[274516] = { questId = 96513 }  -- Demystifyin': Engineering
+openables[286667] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[286668] = { noAutoOpen = true }  -- Winter Veil Gift

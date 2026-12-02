@@ -32,8 +32,6 @@ local wodIDs = {
     116376,  -- Small Pouch of Coins
     116404,  -- Pilgrim's Bounty
     116414,  -- Pet Supplies
-    116761,  -- Winter Veil Gift
-    116762,  -- Stolen Present
     116764,  -- Small Pouch of Coins
     116980,  -- Invader's Forgotten Treasure
     117386,  -- Crate of Pandaren Archaeology Fragments
@@ -163,8 +161,6 @@ local wodIDs = {
     128327,  -- Small Pouch of Coins
     128391,  -- Iron Fleet Treasure Chest
     128513,  -- Anniversary Gift
-    128652,  -- Gently Shaken Gift
-    128653,  -- Winter Veil Gift
     128670,  -- Savage Gift
     128803,  -- Savage Satchel of Cooperation
 }
@@ -172,3 +168,7 @@ for _, id in ipairs(wodIDs) do openables[id] = {} end
 
 openables[106895] = { lockbox = true }  -- Iron-Bound Junkbox
 openables[116920] = { lockbox = true }  -- True Steel Lockbox
+openables[116761] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[116762] = { noAutoOpen = true }  -- Stolen Present
+openables[128652] = { noAutoOpen = true }  -- Gently Shaken Gift
+openables[128653] = { noAutoOpen = true }  -- Winter Veil Gift

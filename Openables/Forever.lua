@@ -111,7 +111,6 @@ local foreverIDs = {
     276785,  -- Danitha's Satchel
     277534,  -- Arena Spoils
     277651,  -- Bundle of Scrolls
-    280567,  -- Small Sack of Gems
     280943,  -- Tome of Tremayne Family Blacksmithing Techniques
     281680,  -- Customer Service Care Package
     284271,  -- Emergency Cache
@@ -126,7 +125,6 @@ local foreverIDs = {
     285172,  -- Darkspear Standard Care Package
     285173,  -- Darkspear Advanced Care Package
     285366,  -- Whirleygig's Supply Stash
-    286210,  -- A Winter Veil Gift
 }
 for _, id in ipairs(foreverIDs) do openables[id] = {} end
 
@@ -139,3 +137,5 @@ openables[227937] = { lockbox = true }  -- Puzzle Box
 openables[6712] = { lockbox = true }  -- Practice Lock (retail: Clockwork Box)
 openables[7869] = { lockbox = true }  -- Lucius's Lockbox
 openables[24282] = { lockbox = true }  -- Rogue's Diary
+openables[280567] = { noAutoOpen = true }  -- Small Sack of Gems
+openables[286210] = { noAutoOpen = true }  -- A Winter Veil Gift
