@@ -1,6 +1,6 @@
 local _, CanOpenerGlobal = ...
 if not CanOpenerGlobal.IsRetail then return end -- Retail-only content; never registered on WoW: Forever
-local openables = CanOpenerGlobal.openables
+local openables = CanOpenerGlobal.OpenablesFor("Wrath of the Lich King")
 
 local wotlkIDs = {
     34119,  -- Black Conrad's Treasure

@@ -2,7 +2,7 @@
 ## Title: Can Opener
 ## Version: @project-version@
 ## Author: Jassade
-## Notes: Adds a movable button to easily open items in your bag!
+## Notes: Opens the containers in your bags with movable buttons or optional auto-open. Type /co for the settings panel, with choices for every item.
 ## SavedVariablesPerCharacter: CanOpenerSavedVars
 ## IconTexture: Interface\AddOns\CanOpener\CanOpenerIcon.tga
 
@@ -22,6 +22,7 @@ Openables\TheWarWithin.lua
 Openables\Midnight.lua
 Openables\Forever.lua
 Criteria.lua
+ItemsPanel.lua
 Menu.lua
 CanOpener.lua
 AutoOpen.lua

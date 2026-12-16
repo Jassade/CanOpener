@@ -1,10 +1,13 @@
 local _, CanOpenerGlobal = ...;
 
-local function RegisterBooleanSetting(category, varName, displayName, tooltip, defaultValue)
-    local setting = Settings.RegisterProxySetting(
+-- Category IDs for Settings.OpenToCategory, set by InitSettingsMenu
+local settingsCategoryID, itemsCategoryID
+
+local function RegisterSetting(category, varName, varType, displayName, defaultValue)
+    return Settings.RegisterProxySetting(
         category,
         "CanOpener_" .. varName,
-        Settings.VarType.Boolean,
+        varType,
         displayName,
         defaultValue,
         function() return CanOpenerSavedVars[varName] end,
@@ -13,15 +16,50 @@ local function RegisterBooleanSetting(category, varName, displayName, tooltip, d
             CanOpenerGlobal.ForceButtonRefresh()
         end
     )
-    Settings.CreateCheckbox(category, setting, tooltip)
+end
+
+local function RegisterBooleanSetting(category, varName, displayName, tooltip, defaultValue)
+    local setting = RegisterSetting(category, varName, Settings.VarType.Boolean, displayName, defaultValue)
+    return Settings.CreateCheckbox(category, setting, tooltip)
+end
+
+local function RegisterSliderSetting(category, varName, displayName, tooltip, defaultValue, minValue, maxValue)
+    local setting = RegisterSetting(category, varName, Settings.VarType.Number, displayName, defaultValue)
+    local options = Settings.CreateSliderOptions(minValue, maxValue, 1)
+    options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right)
+    return Settings.CreateSlider(category, setting, options, tooltip)
+end
+
+-- Combat is deliberately not a setting here: auto-open never runs in combat.
+local function InitAutoOpenCategory(parentCategory)
+    local category = Settings.RegisterVerticalLayoutSubcategory(parentCategory, "Auto-Open")
+
+    local autoOpen = RegisterBooleanSetting(category, "autoOpen", "Auto-Open Containers",
+        "If Checked, containers from Can Opener's lists (sacks, caches, unlocked lockboxes) are opened automatically when it is safe: out of combat, with no vendor, bank, mail, trade or auction window open, and with enough free bag slots. Items you ignore are never opened. Items that need a click, like learnable pets or, on retail, Rousing elements and clams, keep their buttons. Set single items to Always or Never on the Items page.", false)
+
+    -- The rest only matter while auto-open is on, so they grey out with it.
+    local function isAutoOpenOn() return CanOpenerSavedVars.autoOpen end
+
+    RegisterSliderSetting(category, "autoOpenFreeSlots", "Free Bag Slots to Keep",
+        "Auto-open pauses when you have fewer free bag slots than this, and carries on once you make room. At 0 it keeps opening with full bags, and loot that doesn't fit stays in the loot window.", 4, 0, 20)
+        :SetParentInitializer(autoOpen, isAutoOpenOn)
+
+    RegisterBooleanSetting(category, "autoOpenPauseInInstances", "Pause in Instances",
+        "If Checked, nothing is opened automatically in dungeons, raids, scenarios, delves, battlegrounds or arenas. It carries on when you leave.", false)
+        :SetParentInitializer(autoOpen, isAutoOpenOn)
+
+    RegisterBooleanSetting(category, "autoOpenLockboxes", "Open Unlocked Lockboxes",
+        "If Checked, lockboxes are opened automatically once they have been unlocked. A lockbox set to Always on the Items page is opened either way.", true)
+        :SetParentInitializer(autoOpen, isAutoOpenOn)
+
+    RegisterBooleanSetting(category, "autoOpenAnnounce", "Announce Opens in Chat",
+        "If Checked, each container that is opened automatically is named in your chat window. Only you see it.", false)
+        :SetParentInitializer(autoOpen, isAutoOpenOn)
 end
 
 -- Initialize the settings for the addon
 function InitSettingsMenu()
     local category = Settings.RegisterVerticalLayoutCategory("CanOpener")
-
-    RegisterBooleanSetting(category, "autoOpen", "Auto-Open Containers",
-        "If Checked, containers from Can Opener's lists (clams, sacks, caches, unlocked lockboxes) are opened automatically when it is safe: out of combat, with no vendor, bank, mail, trade or auction window open, and with at least 4 free bag slots. Items on your ignore list are never opened. Items that need a click, like learnable pets or Rousing elements, keep their buttons.", false)
 
     -- Rousing elements are Dragonflight crafting reagents, so this option is retail-only
     if CanOpenerGlobal.IsRetail then
@@ -44,75 +82,27 @@ function InitSettingsMenu()
             setting.tooltip, setting.defaultValue)
     end
 
-    local ignoreFrame = CreateFrame("Frame", "CanOpener_IgnoreFrame", UIParent)
-    ignoreFrame:Hide()
-    ignoreFrame.name = "Ignore Lists"
+    InitAutoOpenCategory(category)
+    local itemsCategory = Settings.RegisterCanvasLayoutSubcategory(category, CanOpenerGlobal.ItemsPanel, "Items")
 
-    Settings.RegisterCanvasLayoutSubcategory(category, ignoreFrame, "Ignore Lists")
-
-    do
-        local title = ignoreFrame:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-        title:SetPoint("TOPLEFT", 10, -10)
-        title:SetText("Ignore Lists")
-
-        local charHeader = ignoreFrame:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-        charHeader:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -15)
-        charHeader:SetText("This Character's Ignore List")
-
-        local charScroll = CreateFrame("ScrollFrame", "CanOpener_CharacterIgnoreScroll", ignoreFrame,
-            "UIPanelScrollFrameTemplate")
-        charScroll:SetSize(300, 200)
-        charScroll:SetPoint("TOPLEFT", charHeader, "BOTTOMLEFT", 0, -10)
-
-        local charContent = CreateFrame("Frame", "CanOpener_CharacterIgnoreContent", charScroll)
-        charContent:SetSize(300, 200)
-        charScroll:SetScrollChild(charContent)
-
-        local rowPool = {}
-
-        local function RefreshCharIgnoreList()
-            -- Return existing rows to pool
-            for _, child in ipairs({ charContent:GetChildren() }) do
-                child:Hide()
-                table.insert(rowPool, child)
-            end
-
-            local y = -10
-            for itemID in pairs(CanOpenerSavedVars.excludedItems or {}) do
-                local row = table.remove(rowPool)
-                if not row then
-                    row = CreateFrame("Frame", nil, charContent)
-                    row:SetSize(280, 30)
-
-                    row.icon = row:CreateTexture(nil, "ARTWORK")
-                    row.icon:SetSize(30, 30)
-                    row.icon:SetPoint("LEFT")
-
-                    row.label = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-                    row.label:SetPoint("LEFT", row.icon, "RIGHT", 10, 0)
-
-                    row.removeBtn = CreateFrame("Button", nil, row, "UIPanelButtonTemplate")
-                    row.removeBtn:SetSize(60, 20)
-                    row.removeBtn:SetPoint("RIGHT")
-                    row.removeBtn:SetText("Remove")
-                end
-
-                row:SetPoint("TOPLEFT", 10, y)
-                row.icon:SetTexture(C_Item.GetItemIconByID(itemID) or "Interface\\Icons\\INV_Misc_QuestionMark")
-                local itemName = C_Item.GetItemNameByID(itemID) or ("Item " .. itemID)
-                row.label:SetText(itemName)
-                row.removeBtn:SetScript("OnClick", function()
-                    CanOpenerSavedVars.excludedItems[itemID] = nil
-                    RefreshCharIgnoreList()
-                    CanOpenerGlobal.CanOut("Removed item " .. itemID .. " from your ignore list.")
-                    CanOpenerGlobal.ForceButtonRefresh()
-                end)
-                row:Show()
-
-                y = y - 35
-            end
-        end
-        RefreshCharIgnoreList()
-    end
     Settings.RegisterAddOnCategory(category)
+    settingsCategoryID = category:GetID()
+    itemsCategoryID = itemsCategory:GetID()
+end
+
+-- The game doesn't let addons open the settings panel in combat.
+local function openCategory(categoryID)
+    if InCombatLockdown() then
+        CanOpenerGlobal.CanOut(": The settings panel can't be opened in combat. Try again when combat ends.")
+        return
+    end
+    Settings.OpenToCategory(categoryID)
+end
+
+function CanOpenerGlobal.OpenSettings()
+    openCategory(settingsCategoryID)
+end
+
+function CanOpenerGlobal.OpenItemsPage()
+    openCategory(itemsCategoryID)
 end

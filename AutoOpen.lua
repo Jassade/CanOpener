@@ -19,7 +19,6 @@ local addonName, CanOpenerGlobal = ...
 -- timeout) before the next one. The chain stops when nothing is left, in combat, or when
 -- bags are nearly full; bag, combat-end, loot and settings events start it again.
 
-local MIN_FREE_SLOTS = 4       -- general bag slots kept free; below this, opening pauses
 local TICK_INTERVAL = 0.25     -- seconds between checks while an open is in flight
 local HOLD_RETRY = 1           -- seconds between checks while something blocks opening
 local SCAN_DELAY = 0.5         -- debounce after bag events
@@ -34,6 +33,10 @@ local ZONE_DELAY = 2
 -- Auto-open replaces both with strict checks: never open above your level, never open a
 -- box that is still locked, and do open one that has been unlocked, whoever unlocked it.
 local SKIP_STRATEGIES = { levelRequirement = true, lockbox = true }
+
+-- Instance types "Pause in Instances" covers (delves are scenarios). An allow list, so anything
+-- else the client calls an instance, such as player housing, doesn't pause opening.
+local PAUSE_INSTANCE_TYPES = { party = true, raid = true, scenario = true, pvp = true, arena = true }
 
 -- Windows where using a bag item does something other than open it: sell it, bank it,
 -- attach it to mail, trade it, list it, scrap it, socket it. Looked up by name at check
@@ -153,6 +156,17 @@ local function freeBagSlots()
 	return free
 end
 
+-- The free bag slots setting; below it, opening pauses.
+local function minFreeSlots()
+	return CanOpenerSavedVars.autoOpenFreeSlots
+end
+
+local function pausedByInstance()
+	if not CanOpenerSavedVars.autoOpenPauseInInstances then return false end
+	local _, instanceType = IsInInstance()
+	return PAUSE_INSTANCE_TYPES[instanceType] or false
+end
+
 ------------------------------------------------
 -- Eligibility
 ------------------------------------------------
@@ -192,8 +206,13 @@ local function skipReason(bag, slot, info)
 	local itemID = info.itemID
 	local cacheDetails = itemID and CanOpenerGlobal.openables[itemID]
 	if not cacheDetails then return "not on Can Opener's lists" end
-	if cacheDetails.noAutoOpen then return "never auto-opened (worth more unopened), use its button" end
-	if CanOpenerSavedVars.excludedItems[itemID] then return "on your ignore list" end
+	if CanOpenerGlobal.IsIgnored(itemID) then return "on your ignore list" end
+	-- The per-item choice replaces the list flags and the lockbox setting, and nothing else:
+	-- every check below still applies to an item set to Always.
+	local choice = CanOpenerGlobal.GetAutoOpenChoice(itemID)
+	if choice == "never" then return "set to Never on the Items page, use its button" end
+	local block = choice ~= "always" and CanOpenerGlobal.DefaultAutoOpenBlock(cacheDetails)
+	if block then return block .. ", use its button" end
 	if setAside[itemID] then return "set aside until you level up or reload" end
 	if info.isLocked then return "being moved" end -- picked up or mid-move, not lock-and-key locked
 
@@ -258,6 +277,9 @@ local function finishOpening(answered)
 	if not o then return end
 	if (C_Item.GetItemCount(o.itemID) or 0) < o.count then
 		refusalCounts[o.itemID] = nil
+		if CanOpenerSavedVars.autoOpenAnnounce then
+			CanOpenerGlobal.CanOut(": Opened " .. (select(2, C_Item.GetItemInfo(o.itemID)) or itemName(o.itemID)))
+		end
 		return
 	end
 	if answered then
@@ -318,6 +340,9 @@ tick = function()
 		end
 	end
 
+	-- Ends the chain like combat does; leaving an instance fires PLAYER_ENTERING_WORLD.
+	if pausedByInstance() then return end
+
 	local bag, slot, itemID = findNextItem()
 	if not (bag and slot and itemID) then return end
 
@@ -336,10 +361,10 @@ tick = function()
 	end
 
 	-- Below the floor, stop; BAG_UPDATE_DELAYED restarts once slots free up.
-	if freeBagSlots() < MIN_FREE_SLOTS then
+	if freeBagSlots() < minFreeSlots() then
 		if not spaceNoticeShown then
 			spaceNoticeShown = true
-			CanOpenerGlobal.CanOut(": Auto-open paused. Keep at least " .. MIN_FREE_SLOTS ..
+			CanOpenerGlobal.CanOut(": Auto-open paused. Keep at least " .. minFreeSlots() ..
 				" bag slots free and it will pick up again.")
 		end
 		return
@@ -379,14 +404,18 @@ CanOpenerGlobal.AutoOpenStatus = function()
 	if hold then
 		out("  Waiting: " .. hold)
 	end
-	local free = freeBagSlots()
-	if free < MIN_FREE_SLOTS then
-		out("  Paused: " .. free .. " free bag slots, needs " .. MIN_FREE_SLOTS)
+	local inInstance = pausedByInstance()
+	if inInstance then
+		out("  Paused: in an instance (Pause in Instances is on)")
+	end
+	local free, needed = freeBagSlots(), minFreeSlots()
+	if free < needed then
+		out("  Paused: " .. free .. " free bag slots, needs " .. needed)
 	end
 	if opening then
 		out("  Waiting for " .. itemName(opening.itemID) .. " to open")
 	end
-	if not (InCombatLockdown() or hold or opening or free < MIN_FREE_SLOTS) then
+	if not (InCombatLockdown() or hold or opening or inInstance or free < needed) then
 		out("  Nothing is holding it")
 	end
 

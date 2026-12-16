@@ -1,6 +1,6 @@
 local _, CanOpenerGlobal = ...
 -- Shared by retail and WoW: Forever: vanilla-era items exist on both flavors with the same item IDs.
-local openables = CanOpenerGlobal.openables
+local openables = CanOpenerGlobal.OpenablesFor("Classic")
 
 local classicIDs = {
     5335,  -- A Sack of Coins
@@ -19,7 +19,6 @@ local classicIDs = {
     6755,  -- A Small Container of Gems
     6827,  -- Box of Supplies
     7190,  -- Scorched Rocket Boots
-    7209,  -- Tazan's Satchel
     7870,  -- Thaumaturgy Vessel Lockbox
     7973,  -- Big-Mouth Clam
     8366,  -- Bloated Trout
@@ -59,7 +58,6 @@ local classicIDs = {
     15874,  -- Soft-Shelled Clam
     15876,  -- Nathanos' Chest
     15902,  -- A Crazy Grab Bag
-    16885,  -- Heavy Junkbox
     18804,  -- Lord Grayson's Satchel
     19035,  -- Lard's Special Picnic Basket
     19150,  -- Sentinel Basic Care Package
@@ -126,12 +124,14 @@ openables[5759] = { lockbox = true }  -- Thorium Lockbox
 openables[5760] = { lockbox = true }  -- Eternium Lockbox
 openables[6354] = { lockbox = true }  -- Small Locked Chest
 openables[6355] = { lockbox = true }  -- Sturdy Locked Chest
+openables[7209] = { lockbox = true }  -- Tazan's Satchel
 openables[12033] = { lockbox = true }  -- Thaurissan Family Jewels
 openables[13875] = { lockbox = true }  -- Ironbound Locked Chest
 openables[13918] = { lockbox = true }  -- Reinforced Locked Chest
 openables[16882] = { lockbox = true }  -- Battered Junkbox
 openables[16883] = { lockbox = true }  -- Worn Junkbox
 openables[16884] = { lockbox = true }  -- Sturdy Junkbox
+openables[16885] = { lockbox = true }  -- Heavy Junkbox
 openables[6352] = { noAutoOpen = true }  -- Waterlogged Crate
 openables[8049] = { noAutoOpen = true }  -- Gnarlpine Necklace
 openables[9276] = { noAutoOpen = true }  -- Pirate's Footlocker

@@ -1,6 +1,6 @@
 local _, CanOpenerGlobal = ...
 if not CanOpenerGlobal.IsRetail then return end -- Retail-only content; never registered on WoW: Forever
-local openables = CanOpenerGlobal.openables
+local openables = CanOpenerGlobal.OpenablesFor("Cataclysm")
 
 local cataIDs = {
     49369,  -- Red Blizzcon Bag

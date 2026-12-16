@@ -36,3 +36,21 @@
         in your bags is skipped.
         Fixed the lockbox filter calling the deprecated IsSpellKnown; it now uses
         C_SpellBook.IsSpellKnown.
+1.4.0 - Added an Auto-Open settings page. The Auto-Open Containers checkbox moved there,
+        with new options for how many free bag slots to keep (0-20), pausing in
+        instances, opening unlocked lockboxes, and announcing opens in chat.
+        Replaced the Ignore Lists page with an Items page listing every supported item,
+        with search by name or item ID, filters, an Ignore checkbox, and an Auto-Open
+        choice per item (Default, Always or Never). It also shows how many of an item
+        it takes to open it. Existing ignore lists carry over.
+        /co now opens the settings panel (so do /co options, settings, config and gui),
+        and /co items opens the Items page. /co help lists the commands.
+        /co ignore also takes an item link.
+        Removed the rousing, levelrestricted, lockbox, single, unignore and list
+        commands; use the settings panel and the Items page instead.
+        Heavy Junkbox, Tazan's Satchel and Umbral Tin Lockbox now count as lockboxes, so
+        their buttons only show if you can pick locks or turn on Show Lockboxes.
+        Added 17 missing Nebulous Voidcaches.
+        Gear caches whose item depends on your loot specialization are no longer
+        auto-opened by default: 40 Nebulous Voidcaches and 99 other caches from Midnight
+        and The War Within. Set one to Always on the Items page to auto-open it.

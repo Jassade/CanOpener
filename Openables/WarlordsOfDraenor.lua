@@ -1,6 +1,6 @@
 local _, CanOpenerGlobal = ...
 if not CanOpenerGlobal.IsRetail then return end -- Retail-only content; never registered on WoW: Forever
-local openables = CanOpenerGlobal.openables
+local openables = CanOpenerGlobal.OpenablesFor("Warlords of Draenor")
 
 local wodIDs = {
     107077,  -- Bag of Transformers

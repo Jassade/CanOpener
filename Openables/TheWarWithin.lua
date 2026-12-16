@@ -1,6 +1,6 @@
 local _, CanOpenerGlobal = ...
 if not CanOpenerGlobal.IsRetail then return end -- Retail-only content; never registered on WoW: Forever
-local openables = CanOpenerGlobal.openables
+local openables = CanOpenerGlobal.OpenablesFor("The War Within")
 
 local twwIDs = {
     213779,  -- Algari Amber Prism
@@ -35,10 +35,6 @@ local twwIDs = {
     221502,  -- Adventurer's Warbound Battlegear Drop
     221503,  -- Explorer's Warbound Battlegear Drop
     222977,  -- Scorched Junk
-    223619,  -- Bronze Celebration Goodie Bag
-    223620,  -- 20th Anniversary Cache
-    223621,  -- 20th Anniversary Cache
-    223622,  -- 20th Anniversary Cache
     224007,  -- Uses for Leftover Husks (How to Take Them Apart)
     224023,  -- Herbal Embalming Techniques
     224024,  -- Theories of Bodily Transmutation, Chapter 8
@@ -133,7 +129,6 @@ local twwIDs = {
     225896,  -- Void-Touched Valorstone
     226045,  -- The General's Trove
     226100,  -- The Vizier's Trove
-    226101,  -- Chromie's Tour Goodie Bag
     226102,  -- Chromie's Tour Goodie Bag
     226103,  -- The Weaver's Trove
     226146,  -- Handful of Humming Shinies
@@ -145,8 +140,6 @@ local twwIDs = {
     226152,  -- Wax-sealed Crests
     226153,  -- Big Pile of Humming Shinies
     226154,  -- Wax-Sealed Crafty Crest
-    226193,  -- Cache of Nerubian Treasures
-    226194,  -- Cache of Nerubian Treasures
     226195,  -- Resonance Crystal Cluster
     226196,  -- Silk Kej Pouch
     226198,  -- Resonance Crystal Agglomeration
@@ -332,7 +325,6 @@ local twwIDs = {
     228777,  -- Algari Jewelcrafter's Notebook
     228778,  -- Algari Leatherworker's Journal
     228779,  -- Algari Tailor's Notebook
-    228910,  -- Cache of Nerubian Treasures
     228916,  -- Algari Tailor's Satchel
     228917,  -- Satchel of Ore
     228918,  -- Satchel of Leather
@@ -342,10 +334,6 @@ local twwIDs = {
     228932,  -- Algari Engineer's Satchel
     228933,  -- Algari Leatherworker's Satchel
     228959,  -- Pile of Unidentified Meat
-    229005,  -- Cache of Earthen Treasures
-    229006,  -- Cache of Earthen Treasures
-    229129,  -- Cache of Delver's Spoils
-    229130,  -- Cache of Delver's Spoils
     229354,  -- Algari Adventurer's Cache
     229355,  -- Chromie's Premium Goodie Bag
     229359,  -- Chromie's Goodie Bag
@@ -369,9 +357,6 @@ local twwIDs = {
     232382,  -- Golden Valorstone
     232463,  -- Overflowing Undermine Trove
     232465,  -- Darkfuse Trove
-    232471,  -- Cache of Dark Iron Treasures
-    232472,  -- Cache of Dark Iron Treasures
-    232473,  -- Cache of Dark Iron Treasures
     232598,  -- Bag of Timewarped Badges
     232602,  -- Forged Gladiator's Coin Pouch
     232615,  -- Prized Gladiator's Coin Pouch
@@ -391,8 +376,6 @@ local twwIDs = {
     234425,  -- Forgotten Folio
     234450,  -- Pirate's Booty
     234453,  -- Swabbie's Lockbox
-    234729,  -- Cache of Undermine Treasures
-    234731,  -- Cache of Undermine Treasures
     234743,  -- Steamwheedle's Trove
     234744,  -- Blackwater's Trove
     234745,  -- Bilgewater's Trove
@@ -499,8 +482,6 @@ local twwIDs = {
     246815,  -- Lesser Bronze Cache
     246936,  -- Resonant Epoch Memento
     246937,  -- Perfected Epoch Memento
-    247820,  -- Cache of K'areshi Treasures
-    247821,  -- Cache of K'areshi Treasures
     248126,  -- Delver's Starter Kit
     248127,  -- Delver's Cosmetic Surprise Bag
     248247,  -- Cache of Infinite Power
@@ -572,3 +553,22 @@ openables[218311] = { noAutoOpen = true }  -- Winter Veil Gift
 openables[236632] = { noAutoOpen = true }  -- Pouch of Voidbane Gems
 openables[244906] = { noAutoOpen = true }  -- Gently Shaken Gift
 openables[244908] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[223619] = { noAutoOpen = true }  -- Bronze Celebration Goodie Bag
+openables[223620] = { noAutoOpen = true }  -- 20th Anniversary Cache
+openables[223621] = { noAutoOpen = true }  -- 20th Anniversary Cache
+openables[223622] = { noAutoOpen = true }  -- 20th Anniversary Cache
+openables[226101] = { noAutoOpen = true }  -- Chromie's Tour Goodie Bag
+openables[226193] = { noAutoOpen = true }  -- Cache of Nerubian Treasures
+openables[226194] = { noAutoOpen = true }  -- Cache of Nerubian Treasures
+openables[228910] = { noAutoOpen = true }  -- Cache of Nerubian Treasures
+openables[229005] = { noAutoOpen = true }  -- Cache of Earthen Treasures
+openables[229006] = { noAutoOpen = true }  -- Cache of Earthen Treasures
+openables[229129] = { noAutoOpen = true }  -- Cache of Delver's Spoils
+openables[229130] = { noAutoOpen = true }  -- Cache of Delver's Spoils
+openables[232471] = { noAutoOpen = true }  -- Cache of Dark Iron Treasures
+openables[232472] = { noAutoOpen = true }  -- Cache of Dark Iron Treasures
+openables[232473] = { noAutoOpen = true }  -- Cache of Dark Iron Treasures
+openables[234729] = { noAutoOpen = true }  -- Cache of Undermine Treasures
+openables[234731] = { noAutoOpen = true }  -- Cache of Undermine Treasures
+openables[247820] = { noAutoOpen = true }  -- Cache of K'areshi Treasures
+openables[247821] = { noAutoOpen = true }  -- Cache of K'areshi Treasures

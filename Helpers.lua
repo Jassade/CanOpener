@@ -103,7 +103,6 @@ CanOpenerGlobal.PosOrNegColor = posOrNegColor;
 ------------------------------------------------
 CanOpenerGlobal._eventStrategies = {};
 CanOpenerGlobal._eventSettings = {};
-CanOpenerGlobal._eventSlashCommands = {};
 
 function CanOpenerGlobal.RegisterStrategy(name, filterFn)
 	table.insert(CanOpenerGlobal._eventStrategies, { name = name, filterFn = filterFn })
@@ -118,13 +117,6 @@ function CanOpenerGlobal.RegisterEventSetting(varName, displayName, tooltip, def
 	})
 end
 
-function CanOpenerGlobal.RegisterEventSlashCommand(cmd, varName, description)
-	CanOpenerGlobal._eventSlashCommands[cmd:lower()] = {
-		varName = varName,
-		description = description,
-	}
-end
-
 ------------------------------------------------
 -- Saved Variable Management
 ------------------------------------------------
@@ -136,20 +128,48 @@ local function initSavedVariables()
 		showLockboxes = false,
 		showOnlyOneButton = false,
 		autoOpen = false,
+		autoOpenFreeSlots = 4,
+		autoOpenPauseInInstances = false,
+		autoOpenLockboxes = true,
+		autoOpenAnnounce = false,
 		position = { "CENTER", "CENTER", 0, 0 },
-		excludedItems = { },
+		-- [itemID] = { ignore = true, autoOpen = "always" | "never" }, only for items the player changed
+		itemSettings = { },
 	};
 end
 local function UpdateSavedVars()
-	-- Added Excluded Items
-	if CanOpenerSavedVars.excludedItems == nil then
-		CanOpenerSavedVars.excludedItems = {};
+	if CanOpenerSavedVars.itemSettings == nil then
+		CanOpenerSavedVars.itemSettings = {};
+	end
+	-- Up to 1.3.0 the ignore list was excludedItems = { [itemID] = true }. Move it into
+	-- itemSettings. Checked on every load, so going back to 1.3.0 and up again merges too.
+	if CanOpenerSavedVars.excludedItems ~= nil then
+		for itemID, ignored in pairs(CanOpenerSavedVars.excludedItems) do
+			if ignored then
+				local settings = CanOpenerSavedVars.itemSettings[itemID] or {};
+				settings.ignore = true;
+				CanOpenerSavedVars.itemSettings[itemID] = settings;
+			end
+		end
+		CanOpenerSavedVars.excludedItems = nil;
 	end
 	if CanOpenerSavedVars.showLockboxes == nil then
 		CanOpenerSavedVars.showLockboxes = false;
 	end
 	if CanOpenerSavedVars.autoOpen == nil then
 		CanOpenerSavedVars.autoOpen = false;
+	end
+	if CanOpenerSavedVars.autoOpenFreeSlots == nil then
+		CanOpenerSavedVars.autoOpenFreeSlots = 4;
+	end
+	if CanOpenerSavedVars.autoOpenPauseInInstances == nil then
+		CanOpenerSavedVars.autoOpenPauseInInstances = false;
+	end
+	if CanOpenerSavedVars.autoOpenLockboxes == nil then
+		CanOpenerSavedVars.autoOpenLockboxes = true;
+	end
+	if CanOpenerSavedVars.autoOpenAnnounce == nil then
+		CanOpenerSavedVars.autoOpenAnnounce = false;
 	end
 	-- Apply defaults for any event-registered settings
 	for _, setting in ipairs(CanOpenerGlobal._eventSettings) do
@@ -169,6 +189,48 @@ local function resetSavedVariables()
 	CanOpenerGlobal.DebugLog("resetSavedVariables - End");
 end
 CanOpenerGlobal.ResetSavedVariables = resetSavedVariables;
+
+------------------------------------------------
+-- Per-Item Settings
+------------------------------------------------
+-- value nil clears the key, and an item with nothing left set is dropped from the table.
+local function setItemSetting(itemID, key, value)
+	local settings = CanOpenerSavedVars.itemSettings[itemID] or {};
+	settings[key] = value;
+	CanOpenerSavedVars.itemSettings[itemID] = next(settings) and settings or nil;
+end
+
+function CanOpenerGlobal.IsIgnored(itemID)
+	local settings = CanOpenerSavedVars.itemSettings[itemID];
+	return settings ~= nil and settings.ignore == true;
+end
+
+function CanOpenerGlobal.SetIgnored(itemID, ignored)
+	setItemSetting(itemID, "ignore", ignored and true or nil);
+	CanOpenerGlobal.ForceButtonRefresh();
+end
+
+-- "always", "never", or nil for Default (follow the item's list flags).
+function CanOpenerGlobal.GetAutoOpenChoice(itemID)
+	local settings = CanOpenerSavedVars.itemSettings[itemID];
+	return settings and settings.autoOpen;
+end
+
+function CanOpenerGlobal.SetAutoOpenChoice(itemID, choice)
+	setItemSetting(itemID, "autoOpen", choice);
+	CanOpenerGlobal.ScheduleAutoOpen();
+end
+
+-- What Default means for an item: nil when auto-open may open it, otherwise why it won't.
+function CanOpenerGlobal.DefaultAutoOpenBlock(cacheDetails)
+	if cacheDetails.noAutoOpen then
+		return "not auto-opened by default (worth more unopened, or the loot depends on your spec)";
+	end
+	if cacheDetails.lockbox and not CanOpenerSavedVars.autoOpenLockboxes then
+		return "a lockbox, and Open Unlocked Lockboxes is off";
+	end
+	return nil;
+end
 
 ------------------------------------------------
 -- Event actions
@@ -251,6 +313,10 @@ CanOpenerGlobal.ForceButtonRefresh = function()
 	-- Settings, ignore-list and reset changes can make an item eligible for auto-open (AutoOpen.lua)
 	if CanOpenerGlobal.ScheduleAutoOpen then
 		CanOpenerGlobal.ScheduleAutoOpen();
+	end
+	-- Keep the Items settings page in step when something else changed an item (ItemsPanel.lua)
+	if CanOpenerGlobal.UpdateItemsPanel then
+		CanOpenerGlobal.UpdateItemsPanel();
 	end
 end
 ------------------------------------------------

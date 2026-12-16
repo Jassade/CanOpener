@@ -4,97 +4,77 @@ local buttons = {};
 ------------------------------------------------
 -- Slash Commands
 ------------------------------------------------
-local function toggleSavedVar(varName, description)
-	CanOpenerSavedVars[varName] = not CanOpenerSavedVars[varName];
+-- Display options live only in the settings panel, so there are no switches for them here.
+local OPTIONS_COMMANDS = { [""] = true, options = true, settings = true, config = true, gui = true };
+
+local function toggleAutoOpen()
+	CanOpenerSavedVars.autoOpen = not CanOpenerSavedVars.autoOpen;
+	CanOpenerGlobal.CanOut(": Auto-open is now " ..
+		CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.autoOpen, "On", "Off"));
 	CanOpenerGlobal.ForceButtonRefresh();
-	CanOpenerGlobal.CanOut(": " .. description .. " " ..
-		CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars[varName], "will", "will not") .. " be shown");
+end
+
+-- Takes an item ID or an item link.
+local function ignoreItem(text)
+	local itemID = tonumber(text:match("^%d+$") or text:match("item:(%d+)"));
+	if not itemID then
+		CanOpenerGlobal.CanOut(": Use |cffffa500/co ignore|r with an item ID or an item link.");
+		return;
+	end
+	local name = C_Item.GetItemNameByID(itemID);
+	local label = name and (name .. " (" .. itemID .. ")") or ("item ID " .. itemID);
+	-- The Items page is the only place to un-ignore, and it lists only supported items.
+	if not CanOpenerGlobal.openables[itemID] then
+		CanOpenerGlobal.CanOut(": Can Opener doesn't open " .. label .. ", so there is nothing to ignore.");
+	elseif CanOpenerGlobal.IsIgnored(itemID) then
+		CanOpenerGlobal.CanOut(": Already ignoring " .. label .. ". Undo it on the Items page (/co items).");
+	else
+		CanOpenerGlobal.SetIgnored(itemID, true);
+		CanOpenerGlobal.CanOut(": Ignoring " .. label .. ". Undo it on the Items page (/co items).");
+	end
+end
+
+local function printHelp()
+	local function line(command, description)
+		CanOpenerGlobal.CanOut("  |cffffa500/co" .. command .. "|r - " .. description);
+	end
+	CanOpenerGlobal.CanOut("Commands (|cffffa500/canopener|r works too):");
+	line("", "Open the settings panel (also: options, settings, config, gui)");
+	line(" items", "Open the Items page, to ignore items or set auto-open per item");
+	line(" auto", "Toggle automatically opening containers (" ..
+		CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.autoOpen, "On", "Off") .. ")");
+	line(" auto status", "Show what auto-open is waiting on and why each item is skipped");
+	line(" ignore <item ID or link>", "Ignore an item");
+	line(" reset", "Reset all settings!");
+	line(" debug", "Toggle debug logging");
+	line(" help", "Show this list");
 end
 
 local function slashHandler(msg)
 	CanOpenerGlobal.DebugLog("slashHandler - Start");
-	local command, rest = msg:match("^(%S*)%s*(.-)$")
+	local command, rest = strtrim(msg):match("^(%S*)%s*(.-)$")
 	command = command:lower()
 	CanOpenerGlobal.DebugLog("slashHandler - Command " .. command);
 
-	if (command == "rousing" and CanOpenerGlobal.IsRetail) then
-		toggleSavedVar("showRousing", "Elemental Rousings");
-	elseif (command == "levelrestricted") then
-		toggleSavedVar("showLevelRestrictedItems", "Level-Restricted Items");
-	elseif (command == "lockbox") then
-		toggleSavedVar("showLockboxes", "Lockboxes");
-	elseif (command == "single") then
-		toggleSavedVar("showOnlyOneButton", "Single button");
-	elseif (command == "auto" and rest:lower() == "status") then
+	if OPTIONS_COMMANDS[command] then
+		CanOpenerGlobal.OpenSettings();
+	elseif command == "items" then
+		CanOpenerGlobal.OpenItemsPage();
+	elseif command == "auto" and rest:lower() == "status" then
 		CanOpenerGlobal.AutoOpenStatus();
-	elseif (command == "auto") then
-		CanOpenerSavedVars.autoOpen = not CanOpenerSavedVars.autoOpen;
-		CanOpenerGlobal.CanOut(": Auto-open is now " ..
-			CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.autoOpen, "On", "Off"));
-		CanOpenerGlobal.ForceButtonRefresh();
-	elseif (command == "reset") then
-		CanOpenerGlobal.DebugLog("slashHandler - Start Reset");
+	elseif command == "auto" then
+		toggleAutoOpen();
+	elseif command == "ignore" then
+		ignoreItem(rest);
+	elseif command == "reset" then
 		CanOpenerGlobal.CanOut(": Resetting settings and position.");
 		CanOpenerGlobal.ResetSavedVariables();
-		CanOpenerGlobal.DebugLog("slashHandler - End Reset");
-	elseif (command == "debug") then
-		CanOpenerGlobal.DebugLog("slashHandler - Start Debug");
+	elseif command == "debug" then
 		CanOpenerGlobal.CanOut(": Turning Debug Mode " .. (CanOpenerGlobal.DebugMode and "off" or "on") .. ".");
 		CanOpenerGlobal.DebugMode = not CanOpenerGlobal.DebugMode;
-		CanOpenerGlobal.DebugLog("slashHandler - End Debug");
-	elseif command == "ignore" and rest then
-		CanOpenerGlobal.DebugLog("slashHandler - Start Ignore");
-		local itemID = tonumber(rest)
-		if itemID then
-			CanOpenerSavedVars.excludedItems[itemID] = true
-			CanOpenerGlobal.CanOut(": Ignoring item ID " .. itemID)
-		else
-			CanOpenerGlobal.CanOut(": Invalid item ID.")
-		end
-		CanOpenerGlobal.DebugLog("slashHandler - End Ignore");
-	elseif command == "unignore" and rest then
-		CanOpenerGlobal.DebugLog("slashHandler - Start Unignore");
-		local itemID = tonumber(rest)
-		if itemID and CanOpenerSavedVars.excludedItems[itemID] then
-			CanOpenerSavedVars.excludedItems[itemID] = nil
-			CanOpenerGlobal.CanOut(": Removed item ID " .. itemID .. " from ignore list.")
-		else
-			CanOpenerGlobal.CanOut(": Item ID not found in ignore list.")
-		end
-		CanOpenerGlobal.DebugLog("slashHandler - End Unignore");
-	elseif command == "list" then
-		CanOpenerGlobal.DebugLog("slashHandler - Start Ignore List");
-		CanOpenerGlobal.CanOut(": Ignored Items List:")
-		CanOpenerGlobal.CanOut(CanOpenerSavedVars.excludedItems);
-		CanOpenerGlobal.DebugLog("slashHandler - End Ignore List");
-	elseif CanOpenerGlobal._eventSlashCommands[command] then
-		local entry = CanOpenerGlobal._eventSlashCommands[command]
-		toggleSavedVar(entry.varName, entry.description);
 	else
-        CanOpenerGlobal.DebugLog("slashHandler - Unknown command " .. (command or "<None>"));
-        CanOpenerGlobal.CanOut("Commands for |cffffa500/CanOpener|r :");
-        local autoOpenState = CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.autoOpen, "On", "Off");
-        CanOpenerGlobal.CanOut("  |cffffa500 auto|r - Toggle automatically opening containers (" .. autoOpenState .. ")");
-        CanOpenerGlobal.CanOut("  |cffffa500 auto status|r - Show what auto-open is waiting on and why each item is skipped");
-        if CanOpenerGlobal.IsRetail then
-            local rousingState = CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.showRousing, "On", "Off");
-            CanOpenerGlobal.CanOut("  |cffffa500 rousing|r - Toggle showing Elemental Rousings (" .. rousingState .. ")");
-        end
-        local levelRestrictedState = CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.showLevelRestrictedItems, "On", "Off");
-        CanOpenerGlobal.CanOut("  |cffffa500 levelrestricted|r - Toggle showing level-restricted items (" .. levelRestrictedState .. ")");
-        local lockboxState = CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.showLockboxes, "On", "Off");
-        CanOpenerGlobal.CanOut("  |cffffa500 lockbox|r - Toggle showing lockboxes (" .. lockboxState .. ")");
-		local singleButtonState = CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars.showOnlyOneButton, "On", "Off");
-        CanOpenerGlobal.CanOut("  |cffffa500 single|r - Toggle showing single button (" .. singleButtonState .. ")");
-        for cmd, entry in pairs(CanOpenerGlobal._eventSlashCommands) do
-            local state = CanOpenerGlobal.PosOrNegColor(CanOpenerSavedVars[entry.varName], "On", "Off");
-            CanOpenerGlobal.CanOut("  |cffffa500 " .. cmd .. "|r - Toggle showing " .. entry.description .. " (" .. state .. ")");
-        end
-        CanOpenerGlobal.CanOut("  |cffffa500 ignore|r <itemID> - Ignore a specific item");
-        CanOpenerGlobal.CanOut("  |cffffa500 unignore|r <itemID> - Remove an item from the ignore list");
-        CanOpenerGlobal.CanOut("  |cffffa500 list|r - Show ignored items");
-        CanOpenerGlobal.CanOut("  |cffffa500 reset|r - Reset all settings!");
-    end
+		printHelp();
+	end
 	CanOpenerGlobal.DebugLog("slashHandler - End");
 end
 
@@ -197,13 +177,12 @@ local function createButton(cacheDetails, id)
 			local itemID = self.itemID
 			local itemName = C_Item.GetItemNameByID(itemID);
 			-- If not already ignored, add it; otherwise notify the user.
-			if not CanOpenerSavedVars.excludedItems[itemID] then
-				CanOpenerSavedVars.excludedItems[itemID] = true
+			if not CanOpenerGlobal.IsIgnored(itemID) then
+				CanOpenerGlobal.SetIgnored(itemID, true)
 				CanOpenerGlobal.CanOut(itemName .. " added to your ignore list.")
 			else
 				CanOpenerGlobal.CanOut(itemName .. " is already in your ignore list.")
 			end
-			CanOpenerGlobal.ForceButtonRefresh()
 			-- Prevent any further processing of the click.
 			return
 		end
@@ -233,8 +212,7 @@ local RefreshButtons = function()
 		for slot = 1, C_Container.GetContainerNumSlots(bagID) do
 			local itemID = C_Container.GetContainerItemID(bagID, slot);
 			local cacheDetails = CanOpenerGlobal.openables[itemID];
-			local onExcludeList = CanOpenerSavedVars.excludedItems[itemID] or false;
-			if itemID and cacheDetails and not onExcludeList and not seen[itemID] then
+			if itemID and cacheDetails and not CanOpenerGlobal.IsIgnored(itemID) and not seen[itemID] then
 				local count = C_Item.GetItemCount(itemID);
 				if count > 0 and CanOpenerGlobal.CriteriaContext:evaluateAll(itemID, cacheDetails, count) then
 					table.insert(visibleItems, itemID);

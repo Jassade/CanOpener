@@ -1,6 +1,6 @@
 local _, CanOpenerGlobal = ...
 if not CanOpenerGlobal.IsRetail then return end -- Retail-only content; never registered on WoW: Forever
-local openables = CanOpenerGlobal.openables
+local openables = CanOpenerGlobal.OpenablesFor("Midnight")
 
 local midnightIDs = {
     237496,  -- Igneous Rock Specimen
@@ -159,8 +159,6 @@ local midnightIDs = {
     246805,  -- Package of Remix Rings
     246806,  -- Package of Remix Trinkets
     246807,  -- Package of Remix Necklaces
-    250116,  -- Cache of Quel'Thalas Treasures
-    250117,  -- Cache of Quel'Thalas Treasures
     250360,  -- Echo of Abundance: Skinning
     250443,  -- Echo of Abundance: Herbalism
     250444,  -- Echo of Abundance: Mining
@@ -257,18 +255,15 @@ local midnightIDs = {
     262632,  -- Preyseeker's Cache of Coffer Key Shards
     262633,  -- Preyseeker's Cache of Champion Dawncrests
     262634,  -- Preyseeker's Cache of Voidlight Marl
-    262635,  -- Cache of Delver's Spoils
     262644,  -- Beyond the Event Horizon: Blacksmithing
     262645,  -- Beyond the Event Horizon: Alchemy
     262646,  -- Beyond the Event Horizon: Engineering
-    262658,  -- Nebulous Voidcache: Midnight Falls
     262662,  -- Thalassian Distinguishment
     262928,  -- Preyseeker's Adventurer Sack
     262936,  -- Preyseeker's Veteran Sack
     262938,  -- Preyseeker's Champion Sack
     263178,  -- Delver's Starter Kit
     263179,  -- Delver's Cosmetic Surprise Bag
-    263400,  -- Cache of Delver's Spoils
     263433,  -- Overflowing Silvermoon Trove
     263454,  -- Thalassian Alchemist's Notebook
     263455,  -- Thalassian Blacksmith's Journal
@@ -321,8 +316,6 @@ local midnightIDs = {
     263867,  -- Primalist Cloak
     263868,  -- Primalist Ring
     263869,  -- Primalist Necklace
-    263928,  -- Cache of Void-Touched Armaments
-    263929,  -- Cache of Void-Touched Armaments
     263934,  -- Chest of Gold
     263976,  -- Bundle of Adventurer Dawncrests
     263977,  -- Venerable Satchel of Veteran Dawncrests
@@ -338,7 +331,6 @@ local midnightIDs = {
     264322,  -- Cache of Void-Touched Boots
     264323,  -- Cache of Void-Touched Weapons
     264470,  -- Ash-Tied Offering
-    264475,  -- Umbral Tin Lockbox
     264587,  -- Ani's Trinket Bag
     264652,  -- Delver's Pouch of Voidlight Marl
     264914,  -- Ranger's Cache
@@ -365,7 +357,6 @@ local midnightIDs = {
     269702,  -- Overflowing Abundant Satchel
     269703,  -- Avid Learner's Supply Pack
     269704,  -- Victorious Stormarion Cache
-    269768,  -- Nebulous Voidcache: Prey
     269856,  -- Bundle of Adventurer Mistcrests
     269857,  -- Satchel of Champion Mistcrests
     269858,  -- Pack of Hero Mistcrests
@@ -398,10 +389,6 @@ local midnightIDs = {
     274465,  -- Aggitated Crate of Zandalari Fury
     274578,  -- Offering of Unalloyed Abundance
     274707,  -- Crystallized Venomblight Manaflux
-    274708,  -- Nebulous Voidcache: Nymrissa Wavecaller
-    274713,  -- Cache of Amani Treasures
-    274714,  -- Cache of Amani Treasures
-    275228,  -- Nebulous Voidcache: Rotmire
     275690,  -- Riftstalker's Cache
     275691,  -- Riftstalker's Overflowing Cache
     275726,  -- Preyhunter's Champion Chest
@@ -415,25 +402,12 @@ local midnightIDs = {
     275978,  -- Delver's Starter Kit
     275986,  -- Delver's Cosmetic Surprise Bag
     276104,  -- Aspiring Preyhunter's Chest
-    276378,  -- Cache of Void-Touched Armaments: Boots
-    276379,  -- Cache of Void-Touched Armaments: Legs
-    276380,  -- Cache of Void-Touched Armaments: Belts
-    276381,  -- Cache of Void-Touched Armaments: Gloves
-    276382,  -- Cache of Void-Touched Armaments: Bracers
-    276383,  -- Cache of Void-Touched Armaments: Chest
-    276384,  -- Cache of Void-Touched Armaments: Cloak
-    276385,  -- Cache of Void-Touched Armaments: Shoulder
-    276386,  -- Cache of Void-Touched Armaments: Head
     276387,  -- Riftstalker's Favor
     276388,  -- Riftstalker's Overflowing Favor
     276389,  -- Riftstalker's Prize
     276390,  -- Riftstalker's Overflowing Prize
     276536,  -- Corrosive Reticule
     276624,  -- Overflowing Hash'ura Trove
-    277124,  -- Warbound Cache of Void-Touched Armaments
-    277125,  -- Cache of Void-Touched Armaments: Weapons
-    277126,  -- Cache of Void-Touched Armaments: Necklaces
-    277127,  -- Cache of Void-Touched Armaments: Rings
     277137,  -- Wriggling Venom-Soaked Satchel
     277157,  -- Barnacle-Encrusted Chest
     277283,  -- Aqir Research Satchel
@@ -448,18 +422,6 @@ local midnightIDs = {
     277945,  -- Melancholic Offering
     277946,  -- Choleric Offering
     277975,  -- Arcanostorage Sphere
-    278004,  -- Warbound Cache of Void-Touched Armaments: Boots
-    278005,  -- Warbound Cache of Void-Touched Armaments: Legs
-    278006,  -- Warbound Cache of Void-Touched Armaments: Belts
-    278007,  -- Warbound Cache of Void-Touched Armaments: Gloves
-    278008,  -- Warbound Cache of Void-Touched Armaments: Bracers
-    278009,  -- Warbound Cache of Void-Touched Armaments: Chest
-    278010,  -- Warbound Cache of Void-Touched Armaments: Cloak
-    278011,  -- Warbound Cache of Void-Touched Armaments: Shoulder
-    278012,  -- Warbound Cache of Void-Touched Armaments: Head
-    278013,  -- Warbound Cache of Void-Touched Armaments: Weapons
-    278014,  -- Warbound Cache of Void-Touched Armaments: Necklaces
-    278015,  -- Warbound Cache of Void-Touched Armaments: Rings
     278021,  -- Bulging Elven Field Pouch
     278022,  -- Bulging Amani Field Pouch
     278024,  -- Bulging Naga Field Pouch
@@ -468,17 +430,8 @@ local midnightIDs = {
     278027,  -- Bulging Winter Pack
     278035,  -- Ornate Healing Potion
     278084,  -- Handful of Esoteric Ingredients
-    278283,  -- Nebulous Voidcache: Entombed Sentinels
-    278284,  -- Nebulous Voidcache: Ula'tek
-    278285,  -- Nebulous Voidcache: Soulcoiler Nek'zali
-    278286,  -- Nebulous Voidcache: Tortollan Explorers
-    278287,  -- Nebulous Voidcache: Vashnik
-    278288,  -- Nebulous Voidcache: Sszorak
-    278289,  -- Nebulous Voidcache: The Twin Fangs
-    278290,  -- Nebulous Voidcache: The Coiled Altar
     278329,  -- Thalassian Recipe in a Bottle
     279092,  -- Anguish-Touched Pouch
-    279284,  -- Nebulous Voidcache: Delver's Trove
     279287,  -- Corroded Pouch
     279288,  -- Corroded Satchel
     279345,  -- Venom-Drenched Sack
@@ -489,61 +442,13 @@ local midnightIDs = {
     279526,  -- Victorious Stormarion Pinnacle Cache
     279527,  -- Apex Cache
     279574,  -- Preyhunter's Hero Chest
-    279618,  -- Nebulous Voidcache: Altar of Fangs
-    279619,  -- Nebulous Voidcache: The Blinding Vale
-    279620,  -- Nebulous Voidcache: Den of Nalorakk
-    279621,  -- Nebulous Voidcache: Kings' Rest
-    279622,  -- Nebulous Voidcache: Ruby Life Pools
-    279623,  -- Nebulous Voidcache: Murder Row
-    279624,  -- Nebulous Voidcache:Temple of Sethraliss
-    279625,  -- Nebulous Voidcache: Voidscar Arena
-    280131,  -- Nebulous Voidcache: Prey
     280136,  -- Gift of the Soulmates
     280458,  -- Delver's Corroded Pouch of Undercoin
     280732,  -- Warbound Pack of Hero Mistcrests
     280734,  -- Warbound Pack of Champion Mistcrests
     280737,  -- Warbound Pack of Veteran Mistcrests
-    280781,  -- Cache of Void-Touched Armaments
-    280782,  -- Cache of Void-Touched Armaments: Boots
-    280783,  -- Cache of Void-Touched Armaments: Legs
-    280784,  -- Cache of Void-Touched Armaments: Belts
-    280785,  -- Cache of Void-Touched Armaments: Gloves
-    280786,  -- Cache of Void-Touched Armaments: Bracers
-    280787,  -- Cache of Void-Touched Armaments: Chest
-    280788,  -- Cache of Void-Touched Armaments: Cloak
-    280789,  -- Cache of Void-Touched Armaments: Shoulder
-    280790,  -- Cache of Void-Touched Armaments: Head
-    280791,  -- Cache of Void-Touched Armaments: Weapons
-    280792,  -- Cache of Void-Touched Armaments: Necklaces
-    280793,  -- Cache of Void-Touched Armaments: Rings
     281223,  -- Satchel of Corrosive Coins
-    281405,  -- Cache of Void-Touched Armaments: Boots
-    281406,  -- Cache of Void-Touched Armaments: Legs
-    281407,  -- Cache of Void-Touched Armaments: Belts
-    281408,  -- Cache of Void-Touched Armaments: Gloves
-    281409,  -- Cache of Void-Touched Armaments: Bracers
-    281410,  -- Cache of Void-Touched Armaments: Chest
-    281411,  -- Cache of Void-Touched Armaments: Cloak
-    281412,  -- Cache of Void-Touched Armaments: Shoulder
-    281413,  -- Cache of Void-Touched Armaments: Head
-    281414,  -- Cache of Void-Touched Armaments: Weapons
-    281415,  -- Cache of Void-Touched Armaments: Necklaces
-    281416,  -- Cache of Void-Touched Armaments: Rings
-    281417,  -- Cache of Void-Touched Armaments: Boots
-    281418,  -- Cache of Void-Touched Armaments: Legs
-    281419,  -- Cache of Void-Touched Armaments: Belts
-    281420,  -- Cache of Void-Touched Armaments: Gloves
-    281421,  -- Cache of Void-Touched Armaments: Bracers
-    281422,  -- Cache of Void-Touched Armaments: Chest
-    281423,  -- Cache of Void-Touched Armaments: Cloak
-    281424,  -- Cache of Void-Touched Armaments: Shoulder
-    281425,  -- Cache of Void-Touched Armaments: Head
-    281426,  -- Cache of Void-Touched Armaments: Weapons
-    281427,  -- Cache of Void-Touched Armaments: Necklaces
-    281428,  -- Cache of Void-Touched Armaments: Rings
-    281429,  -- Cache of Void-Touched Armaments
     282183,  -- Fabled Coiled Isle Veteran's Cache
-    286019,  -- Nebulous Voidcache: Kith'ix
     287099,  -- Tiny, Fragile Gift
     288442,  -- Satchel of Unread Stories
     288959,  -- Nebulous Voidcache
@@ -563,17 +468,10 @@ local midnightIDs = {
     288977,  -- Hero Mistcrest Pouch
     288978,  -- Hero Mistcrest Pouch
     288979,  -- Champion Mistcrest Pouch
-    288980,  -- Cache of Heroic Treasures
-    288981,  -- Cache of Heroic Treasures
-    288982,  -- Cache of Mythic Treasures
-    288983,  -- Cache of Mythic Treasures
-    288984,  -- Cache of Champion Treasures
-    288985,  -- Cache of Heroic Treasures
-    288986,  -- Cache of Heroic Treasures
-    288987,  -- Cache of Heroic Treasures
-    289484,  -- Cache of Dark Iron Treasures
 }
 for _, id in ipairs(midnightIDs) do openables[id] = {} end
+
+openables[264475] = { lockbox = true }  -- Umbral Tin Lockbox
 
 openables[245755] = {questId = 95127 } -- Thalassian Treatise on Alchemy
 openables[245756] = {questId = 95137 } -- Thalassian Treatise on Tailoring
@@ -609,3 +507,123 @@ openables[274515] = { questId = 96511 }  -- Demystifyin': Blacksmithing
 openables[274516] = { questId = 96513 }  -- Demystifyin': Engineering
 openables[286667] = { noAutoOpen = true }  -- Gently Shaken Gift
 openables[286668] = { noAutoOpen = true }  -- Winter Veil Gift
+openables[262658] = { noAutoOpen = true }  -- Nebulous Voidcache: Midnight Falls
+openables[267488] = { noAutoOpen = true }  -- Nebulous Voidcache: Crown of the Cosmos
+openables[268458] = { noAutoOpen = true }  -- Nebulous Voidcache: Belo'ren, Child of Al'ar
+openables[268459] = { noAutoOpen = true }  -- Nebulous Voidcache: Imperator Averzian
+openables[268460] = { noAutoOpen = true }  -- Nebulous Voidcache: Vorasius
+openables[268461] = { noAutoOpen = true }  -- Nebulous Voidcache: Fallen-King Salhadaar
+openables[268462] = { noAutoOpen = true }  -- Nebulous Voidcache: Vaelgor & Ezzorak
+openables[268463] = { noAutoOpen = true }  -- Nebulous Voidcache: Lightblinded Vanguard
+openables[268464] = { noAutoOpen = true }  -- Nebulous Voidcache: Chimaerus the Undreamt God
+openables[268465] = { noAutoOpen = true }  -- Nebulous Voidcache: Algeth'ar Academy
+openables[268466] = { noAutoOpen = true }  -- Nebulous Voidcache: Magisters' Terrace
+openables[268467] = { noAutoOpen = true }  -- Nebulous Voidcache: Nexus-Point Xenas
+openables[268468] = { noAutoOpen = true }  -- Nebulous Voidcache: Pit of Saron
+openables[268469] = { noAutoOpen = true }  -- Nebulous Voidcache: Seat of the Triumvirate
+openables[268470] = { noAutoOpen = true }  -- Nebulous Voidcache: Skyreach
+openables[268471] = { noAutoOpen = true }  -- Nebulous Voidcache: Windrunner Spire
+openables[268473] = { noAutoOpen = true }  -- Nebulous Voidcache: Maisara Caverns
+openables[268969] = { noAutoOpen = true }  -- Nebulous Voidcache: Delver's Trove
+openables[269768] = { noAutoOpen = true }  -- Nebulous Voidcache: Prey
+openables[274708] = { noAutoOpen = true }  -- Nebulous Voidcache: Nymrissa Wavecaller
+openables[275228] = { noAutoOpen = true }  -- Nebulous Voidcache: Rotmire
+openables[278283] = { noAutoOpen = true }  -- Nebulous Voidcache: Entombed Sentinels
+openables[278284] = { noAutoOpen = true }  -- Nebulous Voidcache: Ula'tek
+openables[278285] = { noAutoOpen = true }  -- Nebulous Voidcache: Soulcoiler Nek'zali
+openables[278286] = { noAutoOpen = true }  -- Nebulous Voidcache: Tortollan Explorers
+openables[278287] = { noAutoOpen = true }  -- Nebulous Voidcache: Vashnik
+openables[278288] = { noAutoOpen = true }  -- Nebulous Voidcache: Sszorak
+openables[278289] = { noAutoOpen = true }  -- Nebulous Voidcache: The Twin Fangs
+openables[278290] = { noAutoOpen = true }  -- Nebulous Voidcache: The Coiled Altar
+openables[279284] = { noAutoOpen = true }  -- Nebulous Voidcache: Delver's Trove
+openables[279618] = { noAutoOpen = true }  -- Nebulous Voidcache: Altar of Fangs
+openables[279619] = { noAutoOpen = true }  -- Nebulous Voidcache: The Blinding Vale
+openables[279620] = { noAutoOpen = true }  -- Nebulous Voidcache: Den of Nalorakk
+openables[279621] = { noAutoOpen = true }  -- Nebulous Voidcache: Kings' Rest
+openables[279622] = { noAutoOpen = true }  -- Nebulous Voidcache: Ruby Life Pools
+openables[279623] = { noAutoOpen = true }  -- Nebulous Voidcache: Murder Row
+openables[279624] = { noAutoOpen = true }  -- Nebulous Voidcache:Temple of Sethraliss
+openables[279625] = { noAutoOpen = true }  -- Nebulous Voidcache: Voidscar Arena
+openables[280131] = { noAutoOpen = true }  -- Nebulous Voidcache: Prey
+openables[286019] = { noAutoOpen = true }  -- Nebulous Voidcache: Kith'ix
+openables[250116] = { noAutoOpen = true }  -- Cache of Quel'Thalas Treasures
+openables[250117] = { noAutoOpen = true }  -- Cache of Quel'Thalas Treasures
+openables[262635] = { noAutoOpen = true }  -- Cache of Delver's Spoils
+openables[263400] = { noAutoOpen = true }  -- Cache of Delver's Spoils
+openables[263928] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments
+openables[263929] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments
+openables[274713] = { noAutoOpen = true }  -- Cache of Amani Treasures
+openables[274714] = { noAutoOpen = true }  -- Cache of Amani Treasures
+openables[276378] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Boots
+openables[276379] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Legs
+openables[276380] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Belts
+openables[276381] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Gloves
+openables[276382] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Bracers
+openables[276383] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Chest
+openables[276384] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Cloak
+openables[276385] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Shoulder
+openables[276386] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Head
+openables[277124] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments
+openables[277125] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Weapons
+openables[277126] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Necklaces
+openables[277127] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Rings
+openables[278004] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Boots
+openables[278005] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Legs
+openables[278006] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Belts
+openables[278007] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Gloves
+openables[278008] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Bracers
+openables[278009] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Chest
+openables[278010] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Cloak
+openables[278011] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Shoulder
+openables[278012] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Head
+openables[278013] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Weapons
+openables[278014] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Necklaces
+openables[278015] = { noAutoOpen = true }  -- Warbound Cache of Void-Touched Armaments: Rings
+openables[280781] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments
+openables[280782] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Boots
+openables[280783] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Legs
+openables[280784] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Belts
+openables[280785] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Gloves
+openables[280786] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Bracers
+openables[280787] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Chest
+openables[280788] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Cloak
+openables[280789] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Shoulder
+openables[280790] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Head
+openables[280791] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Weapons
+openables[280792] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Necklaces
+openables[280793] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Rings
+openables[281405] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Boots
+openables[281406] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Legs
+openables[281407] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Belts
+openables[281408] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Gloves
+openables[281409] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Bracers
+openables[281410] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Chest
+openables[281411] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Cloak
+openables[281412] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Shoulder
+openables[281413] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Head
+openables[281414] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Weapons
+openables[281415] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Necklaces
+openables[281416] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Rings
+openables[281417] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Boots
+openables[281418] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Legs
+openables[281419] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Belts
+openables[281420] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Gloves
+openables[281421] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Bracers
+openables[281422] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Chest
+openables[281423] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Cloak
+openables[281424] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Shoulder
+openables[281425] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Head
+openables[281426] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Weapons
+openables[281427] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Necklaces
+openables[281428] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments: Rings
+openables[281429] = { noAutoOpen = true }  -- Cache of Void-Touched Armaments
+openables[288980] = { noAutoOpen = true }  -- Cache of Heroic Treasures
+openables[288981] = { noAutoOpen = true }  -- Cache of Heroic Treasures
+openables[288982] = { noAutoOpen = true }  -- Cache of Mythic Treasures
+openables[288983] = { noAutoOpen = true }  -- Cache of Mythic Treasures
+openables[288984] = { noAutoOpen = true }  -- Cache of Champion Treasures
+openables[288985] = { noAutoOpen = true }  -- Cache of Heroic Treasures
+openables[288986] = { noAutoOpen = true }  -- Cache of Heroic Treasures
+openables[288987] = { noAutoOpen = true }  -- Cache of Heroic Treasures
+openables[289484] = { noAutoOpen = true }  -- Cache of Dark Iron Treasures
